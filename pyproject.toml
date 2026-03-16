@@ -1,0 +1,111 @@
+[project]
+name = "task_scheduler"
+version = "0.1.0"
+authors = [{ name = "internlm", email = "internlm@pjlab.org.cn" }]
+description = "deep search"
+readme = "README.md"
+requires-python = "~=3.10"
+# keywords = ["one", "two"]
+license = { file = "LICENSE" }
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+
+]
+dependencies = [
+    "python-benedict",
+    "fire",
+    "pydantic",
+    "jenkinsapi",
+    "clusterx @ git+ssh://git@gitlab.pjlab.org.cn:1122/internlm/clusterx.git@main",
+    "httpx",
+    "termcolor",
+    "mmengine-lite",
+    "typing_extensions"
+]
+
+[project.urls]
+Homepage = "https://gitlab.pjlab.org.cn/openmmlab/bigmodel/task_scheduler"
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["task_scheduler*"]
+exclude = ["configs*"]
+
+[project.scripts]
+"task_scheduler" = "task_scheduler.apis:main"
+
+[project.optional-dependencies]
+dev = ["pre-commit", "pytest", "pytest-cov", "pylint", "Flake8-pyproject"]
+docs = [
+    "sphinx",
+    "sphinx-autoapi",
+    "sphinx-markdown-tables",
+    "myst-nb",
+    "sphinx-rtd-theme==1.2.1",
+]
+
+[tool.flake8]
+max-line-length = 119
+max-complexity = 24
+ignore = ["E402", "E203", "W503"]
+per-file-ignores = ["__init__.py: F401", "*prompt.py: E501"]
+
+[tool.black]
+line-length = 119
+skip-string-normalization = true
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''
+
+[tool.mypy]
+check_untyped_defs = true
+disable_error_code = ["var-annotated", "has-type"]
+ignore_missing_imports = true
+warn_return_any = true
+warn_unused_configs = true
+exclude = "(command|cmd|cli)"
+
+[tool.pytest.ini_options]
+python_files = ["*_test.py", "test_*.py"]
+addopts = [
+    "-v",
+    "-p no:warnings",
+    "--cov=task_scheduler",
+    "--cov-report=xml",
+    "--cov-report=html",
+    "--cov-report=term",
+    "--color=yes",
+    "--no-cov-on-fail",
+]
+
+[tool.coverage.run]
+source = ["task_scheduler"]
+omit = []
+
+[tool.coverage.report]
+exclude_lines = ["pragma: no cover", "except"]
+precision = 2

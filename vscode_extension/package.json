@@ -1,0 +1,56 @@
+{
+  "name": "task-scheduler-ui",
+  "displayName": "Task Scheduler Canvas",
+  "description": "Visual composer for task scheduler orchestrations",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Task Scheduler",
+      "properties": {
+        "taskScheduler.globalHubPath": {
+          "type": "string",
+          "default": "/mnt/shared-storage/task_scheduler_hub",
+          "description": "Absolute path to the shared global pipelines hub."
+        },
+        "taskScheduler.localHubPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to your local tasks hub."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "task-scheduler.openCanvas",
+        "title": "Task Scheduler: Open Canvas"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "18.x",
+    "@typescript-eslint/eslint-plugin": "^6.4.1",
+    "@typescript-eslint/parser": "^6.4.1",
+    "eslint": "^8.47.0",
+    "ts-loader": "^9.4.4",
+    "typescript": "^5.1.6",
+    "webpack": "^5.88.2",
+    "webpack-cli": "^5.1.4"
+  }
+}
